@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 6 SPA - Smart Planner</title>
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+  <body>
+    <div class="orb orb--one" aria-hidden="true"></div>
+    <div class="orb orb--two" aria-hidden="true"></div>
+
+    <div class="layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Лабораторна робота №6</p>
+          <h1>Smart Planner SPA</h1>
+        </div>
+        <p class="topbar-meta">Single Page Application без перезавантаження сторінки</p>
+      </header>
+
+      <nav class="tabs" aria-label="Навігація розділами">
+        <a href="#/dashboard" class="tab-link" data-route="dashboard">Огляд</a>
+        <a href="#/tasks" class="tab-link" data-route="tasks">Задачі</a>
+        <a href="#/stats" class="tab-link" data-route="stats">Аналітика</a>
+        <a href="#/about" class="tab-link" data-route="about">Про застосунок</a>
+      </nav>
+
+      <main id="app" class="content" aria-live="polite"></main>
+    </div>
+
+    <template id="dashboard-template">
+      <section class="panel reveal">
+        <h2>Загальний стан</h2>
+        <div class="metrics" id="metrics"></div>
+      </section>
+
+      <section class="panel reveal">
+        <div class="panel-row">
+          <h2>Найближчі дедлайни</h2>
+          <a href="#/tasks" class="inline-link">Перейти до редагування</a>
+        </div>
+        <div id="upcoming-list" class="stack"></div>
+      </section>
+    </template>
+
+    <template id="tasks-template">
+      <section class="panel reveal">
+        <div class="panel-row">
+          <h2 id="form-title">Додати задачу</h2>
+          <button id="reset-form" class="button button--ghost" type="button">Очистити форму</button>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <label>
+            Назва
+            <input type="text" name="title" required maxlength="80" placeholder="Наприклад: Підготувати презентацію" />
+          </label>
+
+          <label>
+            Опис
+            <textarea name="description" rows="3" maxlength="240" placeholder="Короткий опис кроків"></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label>
+              Категорія
+              <select name="category">
+                <option value="Навчання">Навчання</option>
+                <option value="Робота">Робота</option>
+                <option value="Особисте">Особисте</option>
+              </select>
+            </label>
+
+            <label>
+              Пріоритет
+              <select name="priority">
+                <option value="high">Високий</option>
+                <option value="medium" selected>Середній</option>
+                <option value="low">Низький</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              Дедлайн
+              <input type="date" name="deadline" required />
+            </label>
+
+            <label>
+              Статус
+              <select name="status">
+                <option value="todo" selected>Заплановано</option>
+                <option value="doing">У процесі</option>
+                <option value="done">Виконано</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="button" type="submit" id="submit-btn">Зберегти задачу</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel reveal">
+        <div class="panel-row">
+          <h2>Список задач</h2>
+          <div class="toolbar">
+            <input id="search-input" type="search" placeholder="Пошук за назвою або описом" />
+            <select id="status-filter" aria-label="Фільтр за статусом">
+              <option value="all">Усі статуси</option>
+              <option value="todo">Заплановано</option>
+              <option value="doing">У процесі</option>
+              <option value="done">Виконано</option>
+            </select>
+          </div>
+        </div>
+        <div id="task-list" class="stack"></div>
+      </section>
+    </template>
+
+    <template id="stats-template">
+      <section class="panel reveal">
+        <h2>Статистика за статусами</h2>
+        <div id="status-bars" class="bars"></div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>Розподіл за пріоритетом</h2>
+        <div id="priority-bars" class="bars"></div>
+      </section>
+    </template>
+
+    <template id="about-template">
+      <section class="panel reveal">
+        <h2>Призначення застосунку</h2>
+        <p>
+          Smart Planner — односторінковий web-застосунок для керування задачами студента.
+          Усі дії виконуються в межах однієї HTML-сторінки, а стан зберігається у браузері.
+        </p>
+      </section>
+
+      <section class="panel reveal">
+        <h2>Алгоритм роботи</h2>
+        <ol class="algo-list">
+          <li>Після завантаження сторінки застосунок читає задачі з localStorage або ініціалізує демо-дані.</li>
+          <li>Маршрутизатор за hash (`#/dashboard`, `#/tasks`, `#/stats`, `#/about`) рендерить потрібний екран.</li>
+          <li>На екрані «Задачі» форма створює/оновлює записи, а список підтримує пошук і фільтрацію.</li>
+          <li>Після будь-якої зміни стан зберігається, а UI оновлюється без перезавантаження сторінки.</li>
+          <li>Екран «Аналітика» перераховує показники на основі поточного масиву задач.</li>
+        </ol>
+      </section>
+    </template>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
